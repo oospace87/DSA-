@@ -26,6 +26,7 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent), ui(new Ui::MainWi
 }
 
 MainWindow::~MainWindow() {
+    saveData();
     Passenger* current = head;
     while (current != nullptr) {
         Passenger* next = current->next;
@@ -226,6 +227,11 @@ void MainWindow::saveData() {
             out << "P|" << temp->ticketID << "|" << temp->name << "|" << temp->seatNo << "\n";
             temp = temp->next;
         }
+
+        QQueue<QString> tempQueue = waitingList;
+        while(!tempQueue.isEmpty()){
+            out << "W|" << tempQueue.dequeue() << "\n";
+        }
         file.close();
     }
 }
@@ -237,14 +243,24 @@ void MainWindow::loadData() {
     QTextStream in(&file);
     if (!in.atEnd()) ticketCounter = in.readLine().toInt();
 
+    waitingList.clear(); // Clear existing queue before loading
+
     while (!in.atEnd()) {
         QString line = in.readLine();
         QStringList data = line.split("|");
-        if(data.size() >= 4 && data[0] == "P") {
+
+        if(data.isEmpty()) continue;
+
+
+        if(data[0] == "P" && data.size() >= 4) {
             Passenger* n = new Passenger{data[1].toInt(), data[2], data[3].toInt(), head};
             head = n;
             int s = data[3].toInt() - 1;
             seats[s/4][s%4] = 1;
+        }
+
+        else if(data[0] == "W" && data.size() >= 2) {
+            waitingList.enqueue(data[1]);
         }
     }
     file.close();
