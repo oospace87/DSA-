@@ -1,13 +1,13 @@
 #ifndef AUTH_H
 #define AUTH_H
 
-#include <QWidget>
+#include <QDialog>
 
 namespace Ui {
 class auth;
 }
 
-class auth : public QWidget
+class auth : public QDialog
 {
     Q_OBJECT
 
