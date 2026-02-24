@@ -34,3 +34,10 @@ The system relies on three core data structures to ensure performance:
 
 •	UI Framework: Qt 6 (Widgets)
 
+•For Login Purpose:
+
+   -username: admin
+
+   -password: admin123
+
+
